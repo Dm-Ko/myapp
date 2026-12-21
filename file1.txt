@@ -18,6 +18,8 @@ jobs:         # блок работ, их может быть несколько
 
   my_deploy: 
     runs-on: ubuntu-latest
+    needs: my_testings          # эта команда для того, чтобы этому джобу нужно ждать 
+                                # выполнения джоба "my_testings", а потом отрабатывать
     steps:
     - name: Print Hello Message in Deploy
       run: echo "hello World from Deploy job"
