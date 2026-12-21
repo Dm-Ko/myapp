@@ -2,23 +2,37 @@
 
 name: My-github-actions-basics
 
+env:
+  APLICATION_NAME: "Myflask"
+  DEPLOY_PACKAGE_NAME: "Flask-deploy-ver-${{ github.sha }}"
+
 on:
   push:
     branches: 
       - main
 
 jobs:
+
   my_testings:
     runs-on: ubuntu-latest
     steps:
     - name: Print Hello Message in Testings
       run: echo "hello World from Testings job"
-  
+    
+    - name: Execute few commands
+      run: |
+        echo "Hello Messege_1"
+        echo "Hello Messege_2"
+        echo "Aplicatio-name: ${{ env.APLICATION_NAME }}"
+          
   my_deploy: 
     runs-on: ubuntu-latest
     needs: my_testings
     steps:
     - name: Print Hello Message in Deploy
       run: echo "hello World from Deploy job"
+
+    - name: Printing Deployment package
+      run: echo "Deploy package name is ${{ env.DEPLOY_PACKAGE_NAME }}"
 
   
