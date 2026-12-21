@@ -1,0 +1,26 @@
+# My github actions part-1 - basics   - комментарий
+
+name: My-github-actions-basics           # название, без пробелов!
+# можно сразу нажать "create" при этом в нашем проекте создаётся дир ".github/workflow" а в ней наш файл, а потом продолжить писать код.
+# а можно это сделать после написания всех jobs при подготовке к запуску
+
+on:           # на каких событиях нужно запускать наш список действий, в момент написания будут предлагаться варианты
+  push:
+    branches: 
+      - main
+	  
+jobs:         # блок работ, их может быть несколько, попримеру блок - одна "виртульная машина", или "контейнер" в докере
+  my_testings:       # название действия(работы)
+    runs-on: ubuntu-latest    # на чём запускать, выбор есть, можно выбрать даже винду
+    steps:                    # шаги выполнения
+    - name: Print Hello Message in Testings
+      run: echo "hello World from Testings job"       # выполняем shell команду
+
+  my_deploy: 
+    runs-on: ubuntu-latest
+    steps:
+    - name: Print Hello Message in Deploy
+      run: echo "hello World from Deploy job"
+
+#  это простой список действий, состоящий из 2х jobs, можно запустить нажав "Start commit" -> "Commit new file"
+#  эти две jobs запустятся одновременно при push ветки main, чтобы просмотреть визуально перейдём в 
