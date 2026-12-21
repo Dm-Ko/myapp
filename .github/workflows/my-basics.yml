@@ -1,0 +1,23 @@
+# My github actions part-1 - basic
+
+name: My-github-actions-basics
+
+on:
+  push:
+    branches: 
+      - main
+
+jobs:
+  my_testings:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Print Hello Message in Testings
+      run: echo "hello World from Testings job"
+  
+  my_deploy: 
+    runs-on: ubuntu-latest
+    steps:
+    - name: Print Hello Message in Deploy
+      run: echo "hello World from Deploy job"
+
+  
