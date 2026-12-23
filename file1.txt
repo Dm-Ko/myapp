@@ -8,6 +8,10 @@ on:           # на каких событиях нужно запускать �
   push:
     branches: 
       - main
+
+env:                                 # глобальные переменные
+  APLICATION_NAME: "Myflask"            # просто придумал переменную, которую буду использовать в дальнейшем коде
+  DEPLOY_PACKAGE_NAME: "Flask-deploy-ver-${{ github.sha }}"     # ещё одна придуманная переменная, но с использованием переменной гитхаба
 	  
 jobs:         # блок работ, их может быть несколько, попримеру блок - одна "виртульная машина", или "контейнер" в докере
   my_testings:       # название действия(работы)
@@ -15,6 +19,12 @@ jobs:         # блок работ, их может быть несколько
     steps:                    # шаги выполнения
     - name: Print Hello Message in Testings
       run: echo "hello World from Testings job"       # выполняем shell команду
+
+    - name: Execute few commands
+      run: |                         # pipe - показывает, что следующие команды будут выполняться по очереди
+        echo "Hello Messege_1"
+        echo "Hello Messege_2"
+        echo "Aplicatio-name: ${{ env.APLICATION_NAME }}"        # используем первую заданную переменную
 
   my_deploy: 
     runs-on: ubuntu-latest
@@ -24,5 +34,8 @@ jobs:         # блок работ, их может быть несколько
     - name: Print Hello Message in Deploy
       run: echo "hello World from Deploy job"
 
+    - name: Printing Deployment package
+      run: echo "Deploy package name is ${{ env.DEPLOY_PACKAGE_NAME }}"   # используем вторую заданную переменную
+
 #  это простой список действий, состоящий из 2х jobs, можно запустить нажав "Start commit" -> "Commit new file"
-#  эти две jobs запустятся одновременно при push ветки main, чтобы просмотреть визуально перейдём в 
+#  эти две jobs запустятся при push ветки main, чтобы просмотреть визуально перейдём в 
