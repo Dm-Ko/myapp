@@ -18,6 +18,9 @@ jobs:
     steps:
     - name: Print Hello Message in Testings
       run: echo "hello World from Testings job"
+
+    - name: List current folder
+      run: ls -la
     
     - name: Execute few commands
       run: |
