@@ -26,6 +26,15 @@ jobs:         # блок работ, их может быть несколько
         echo "Hello Messege_2"
         echo "Aplicatio-name: ${{ env.APLICATION_NAME }}"        # используем первую заданную переменную
 
+    - name: List current folder      # посмотреть, что у нас в дир, пока покажет, что пусто, а вот если клонировать наши файлы...
+	  run: ls -la
+	  
+    - name: Git clone my repo
+      uses: actions/checkout@v4      # команда для клонирования файлов из нашей дир
+
+    - name: List current folder    # теперь в дир появятся наши файлы
+      run: ls -la
+
   my_deploy: 
     runs-on: ubuntu-latest
     needs: my_testings          # эта команда для того, чтобы этому джобу нужно ждать 
@@ -37,5 +46,8 @@ jobs:         # блок работ, их может быть несколько
     - name: Printing Deployment package
       run: echo "Deploy package name is ${{ env.DEPLOY_PACKAGE_NAME }}"   # используем вторую заданную переменную
 
-#  это простой список действий, состоящий из 2х jobs, можно запустить нажав "Start commit" -> "Commit new file"
-#  эти две jobs запустятся при push ветки main, чтобы просмотреть визуально перейдём в 
+    - name: Lets test some packages if they are here 1
+      run: aws --version                                   # проверим, есть ли на этой "вм", выведет инфу об Амазон сервере 
+
+    - name: Lets test some packages if they are here 2
+      run: zip                       # проверим, есть ли на этой "вм" какие нибудь zip, покажет  и даже что-то попробует распаковать
