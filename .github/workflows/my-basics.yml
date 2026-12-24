@@ -52,6 +52,7 @@ jobs:
         echo "Var3 = $LOCAL_VAR"
       env:
         LOCAL_VAR: "This is super local iviroment variable"
+        
     - name: Printing Deployment package
       run: echo "Deploy package name is ${{ env.DEPLOY_PACKAGE_NAME }}"
 
