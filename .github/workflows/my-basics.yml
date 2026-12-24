@@ -23,7 +23,7 @@ jobs:
       run: ls -la
 
     - name: Git clone my repo
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: List current folder
       run: ls -la
